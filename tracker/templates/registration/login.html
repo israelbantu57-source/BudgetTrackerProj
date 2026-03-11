@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login – Budget Wise</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0f1923;
+      --card: #1a2535;
+      --card2: #1f2d40;
+      --green: #10b981;
+      --red: #f43f5e;
+      --border: rgba(255,255,255,0.06);
+      --text: #e2e8f0;
+      --muted: #64748b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 40px 36px;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .site-name {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--green);
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    input {
+      width: 100%;
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 13px;
+      color: var(--text);
+      font-size: 14px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      outline: none;
+      margin-bottom: 18px;
+    }
+
+    input:focus {
+      border-color: var(--green);
+    }
+
+    input::placeholder { color: var(--muted); }
+
+    .forgot {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      text-decoration: none;
+      text-align: right;
+      margin-top: -12px;
+      margin-bottom: 22px;
+    }
+
+    .forgot:hover { color: var(--green); }
+
+    button {
+      width: 100%;
+      background: var(--green);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 11px;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      cursor: pointer;
+    }
+
+    button:hover { background: #059669; }
+
+    .bottom {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 22px;
+    }
+
+    .bottom a {
+      color: var(--green);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .error {
+      background: rgba(244,63,94,0.08);
+      border-left: 3px solid var(--red);
+      color: var(--red);
+      border-radius: 6px;
+      padding: 10px 13px;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="site-name">Budget Wise 😁</div>
+
+    <h1>Sign in</h1>
+    <p class="sub">Enter your details to continue</p>
+
+    {% if form.errors %}
+    <div class="error">Incorrect username or password.</div>
+    {% endif %}
+
+    <form method="POST" action="{% url 'login' %}">
+      {% csrf_token %}
+
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" placeholder="Your username" required/>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" placeholder="Your password" required/>
+
+      <a href="#" class="forgot">Forgot password?</a>
+
+      <button type="submit">Sign In</button>
+    </form>
+
+    <p class="bottom">No account yet? <a href="{% url 'signup' %}">Sign up</a></p>
+  </div>
+</body>
+</html>

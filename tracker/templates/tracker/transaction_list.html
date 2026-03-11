@@ -1,0 +1,56 @@
+{% extends "tracker/base.html" %}
+{% block title %}Transactions - PesaTrack{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h2>💳 Transactions</h2>
+        <p>All your income and expense records</p>
+    </div>
+    <a href="{% url 'transaction_add' %}" class="btn btn-green">+ Add Transaction</a>
+</div>
+
+<div class="filter-tabs">
+    <a href="{% url 'transaction_list' %}" class="filter-tab {% if not filter_by %}tab-active{% endif %}">All</a>
+    <a href="?filter=income" class="filter-tab {% if filter_by == 'income' %}tab-active{% endif %}">📈 Income</a>
+    <a href="?filter=expense" class="filter-tab {% if filter_by == 'expense' %}tab-active-expense{% endif %}">📉 Expenses</a>
+</div>
+
+<div class="card">
+    {% if transactions %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr><th>Title</th><th>Category</th><th>Date</th><th>Type</th><th>Amount (KES)</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+                {% for tx in transactions %}
+                <tr>
+                    <td>
+                        <strong>{{ tx.title }}</strong>
+                        {% if tx.note %}<br><span style="font-size: 11px; color: #64748b;">{{ tx.note|truncatechars:50 }}</span>{% endif %}
+                    </td>
+                    <td>{{ tx.category|default:"—" }}</td>
+                    <td style="color: #64748b;">{{ tx.date }}</td>
+                    <td><span class="badge badge-{{ tx.type }}">{{ tx.type }}</span></td>
+                    <td class="amount-{{ tx.type }}">{% if tx.type == 'income' %}+{% else %}−{% endif %}{{ tx.amount|floatformat:2 }}</td>
+                    <td>
+                        <div style="display: flex; gap: 6px;">
+                            <a href="{% url 'transaction_edit' tx.pk %}" class="btn btn-ghost btn-sm">✏️ Edit</a>
+                            <a href="{% url 'transaction_delete' tx.pk %}" class="btn btn-red btn-sm">🗑️ Delete</a>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty">
+        <div class="icon">💳</div>
+        <p>No transactions found.</p>
+        <a href="{% url 'transaction_add' %}" class="btn btn-green">+ Add Transaction</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

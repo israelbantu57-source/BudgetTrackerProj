@@ -1,0 +1,45 @@
+{% extends "tracker/base.html" %}
+{% block title %}Categories - PesaTrack{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h2>🏷️ Categories</h2>
+        <p>Organise your income and expenses</p>
+    </div>
+    <a href="{% url 'category_add' %}" class="btn btn-green">+ Add Category</a>
+</div>
+
+<div class="card">
+    {% if categories %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr><th>Icon</th><th>Name</th><th>Type</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+                {% for cat in categories %}
+                <tr>
+                    <td style="font-size: 20px;">{{ cat.icon }}</td>
+                    <td><strong>{{ cat.name }}</strong></td>
+                    <td><span class="badge badge-{{ cat.type }}">{{ cat.type }}</span></td>
+                    <td>
+                        <div style="display: flex; gap: 6px;">
+                            <a href="{% url 'category_edit' cat.pk %}" class="btn btn-ghost btn-sm">✏️ Edit</a>
+                            <a href="{% url 'category_delete' cat.pk %}" class="btn btn-red btn-sm">🗑️ Delete</a>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty">
+        <div class="icon">🏷️</div>
+        <p>No categories yet. Add some to organise your transactions.</p>
+        <a href="{% url 'category_add' %}" class="btn btn-green">+ Add Category</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

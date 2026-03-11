@@ -1,0 +1,18 @@
+{% extends "tracker/base.html" %}
+{% block title %}Delete Category - PesaTrack{% endblock %}
+
+{% block content %}
+<div class="delete-box">
+    <div class="icon">⚠️</div>
+    <h3>Delete this category?</h3>
+    <p>
+        <strong style="color: #e2e8f0;">{{ category.icon }} {{ category.name }}</strong><br><br>
+        Any transactions linked to this category will stay but will lose their category label.
+    </p>
+    <form method="POST" style="display: flex; gap: 12px; justify-content: center;">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-red">Yes, Delete</button>
+        <a href="{% url 'category_list' %}" class="btn btn-ghost">Cancel</a>
+    </form>
+</div>
+{% endblock %}

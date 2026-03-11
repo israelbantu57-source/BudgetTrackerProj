@@ -1,0 +1,20 @@
+{% extends "tracker/base.html" %}
+{% block title %}Delete Transaction - PesaTrack{% endblock %}
+
+{% block content %}
+<div class="delete-box">
+    <div class="icon">⚠️</div>
+    <h3>Delete this transaction?</h3>
+    <p>
+        You are about to delete:<br>
+        <strong style="color: #e2e8f0;">{{ transaction.title }}</strong><br>
+        <span style="font-family: 'DM Mono', monospace; color: #f43f5e;">KES {{ transaction.amount }}</span> on {{ transaction.date }}
+    </p>
+    <p style="color: #f43f5e; font-size: 12px; margin-bottom: 24px;">This cannot be undone.</p>
+    <form method="POST" style="display: flex; gap: 12px; justify-content: center;">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-red">Yes, Delete</button>
+        <a href="{% url 'transaction_list' %}" class="btn btn-ghost">Cancel</a>
+    </form>
+</div>
+{% endblock %}

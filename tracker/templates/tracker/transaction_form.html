@@ -1,0 +1,50 @@
+{% extends "tracker/base.html" %}
+{% block title %}{{ title }} - PesaTrack{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h2>{{ title }}</h2>
+        <p>Fill in the details below</p>
+    </div>
+    <a href="{% url 'transaction_list' %}" class="btn btn-ghost">← Back</a>
+</div>
+
+<div class="card form-wrap">
+    <form method="POST">
+        {% csrf_token %}
+        <div class="form-group">
+            <label>Title</label>
+            {{ form.title }}
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Amount (KES)</label>
+                {{ form.amount }}
+            </div>
+            <div class="form-group">
+                <label>Type</label>
+                {{ form.type }}
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Category</label>
+                {{ form.category }}
+            </div>
+            <div class="form-group">
+                <label>Date</label>
+                {{ form.date }}
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Note (optional)</label>
+            {{ form.note }}
+        </div>
+        <div style="display: flex; gap: 12px; margin-top: 8px;">
+            <button type="submit" class="btn btn-green">{{ btn_text }}</button>
+            <a href="{% url 'transaction_list' %}" class="btn btn-ghost">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
